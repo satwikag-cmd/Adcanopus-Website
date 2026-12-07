@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Menu, X, ArrowRight, Sparkles, Smartphone, Share2, Search, Users, Newspaper, MessageSquare, LayoutGrid, PlayCircle } from 'lucide-react';
 import { servicesData, ServiceItem } from '../data/servicesData';
@@ -28,6 +28,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   onSelectProduct
 }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
+  const [scrollY, setScrollY] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<'services' | 'products' | 'company' | null>(null);
@@ -36,11 +39,20 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   useEffect(() => {
     const handleScroll = () => {
+      setScrollY(window.scrollY);
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Header stays hidden during the pure logo stage, then glides in smoothly as the hero comes into focus
+  const revealThreshold =
+    typeof window !== 'undefined' && window.innerWidth >= 1024
+      ? Math.round(window.innerHeight * 0.28)
+      : 120;
+  const isHeaderVisible = !isHomePage || scrollY > revealThreshold;
 
   const handleDropdownEnter = (type: 'services' | 'products' | 'company') => {
     if (timeoutRef.current) {
@@ -77,9 +89,15 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <motion.header
-      initial={{ y: -40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      initial={{ y: -90, opacity: 0 }}
+      animate={{
+        y: isHeaderVisible ? 0 : -90,
+        opacity: isHeaderVisible ? 1 : 0,
+      }}
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      style={{
+        pointerEvents: isHeaderVisible ? 'auto' : 'none'
+      }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? 'bg-white/95 backdrop-blur-md shadow-clean border-b border-gray-100 py-2.5'

@@ -9,29 +9,29 @@ interface ContactCTAProps {
 
 export const ContactCTA: React.FC<ContactCTAProps> = ({ onOpenGetStarted }) => {
   return (
-    <section id="locations" className="py-14 sm:py-18 bg-white relative overflow-hidden">
+    <section id="locations" className="py-16 sm:py-20 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Streamlined, Compact Call-To-Action Ribbon */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="bg-gradient-to-r from-primary to-brand-blue rounded-2xl p-6 sm:p-7 text-white shadow-clean mb-12 flex flex-col lg:flex-row items-center justify-between gap-5 relative overflow-hidden"
+          initial={{ opacity: 0, y: 30, scale: 0.97, filter: "blur(6px)" }}
+          whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+          viewport={{ once: false, amount: 0.25 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="bg-gradient-to-r from-primary to-brand-blue rounded-3xl p-7 sm:p-9 text-white shadow-clean mb-16 flex flex-col lg:flex-row items-center justify-between gap-6 relative overflow-hidden"
         >
           {/* Subtle light aura */}
-          <div className="absolute top-0 right-0 w-72 h-72 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="relative z-10 space-y-1.5 text-center lg:text-left">
+          <div className="relative z-10 space-y-2 text-center lg:text-left">
             <div className="flex items-center justify-center lg:justify-start space-x-2">
-              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-white/20 text-white px-2.5 py-0.5 rounded-full inline-flex items-center">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-white/20 text-white px-3 py-0.5 rounded-full inline-flex items-center">
                 Ready to Accelerate Growth?
               </span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
               Have Questions? Let&apos;s Build Your High-ROI Marketing Strategy.
             </h3>
-            <p className="text-xs sm:text-sm text-blue-100 max-w-xl">
+            <p className="text-xs sm:text-sm text-blue-100 max-w-xl font-normal leading-relaxed">
               Get in touch with our team today to tailor a personalized performance campaign for your brand.
             </p>
           </div>
@@ -41,14 +41,14 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ onOpenGetStarted }) => {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
               onClick={onOpenGetStarted}
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-primary bg-white hover:bg-slate-100 transition-colors shadow-sm group"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-primary bg-white hover:bg-slate-100 transition-colors shadow-sm group"
             >
               <span>Get Started</span>
               <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
             </motion.button>
             <a
               href="mailto:info@adcanopus.com"
-              className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white border border-white/30 hover:bg-white/10 transition-colors"
+              className="inline-flex items-center justify-center px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-white border border-white/30 hover:bg-white/10 transition-colors"
             >
               <Mail className="w-4 h-4 mr-1.5" />
               <span>info@adcanopus.com</span>
@@ -59,39 +59,55 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ onOpenGetStarted }) => {
         {/* Global Hubs Grid with Rich Visual Photography Cards */}
         <div>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5 }}
-            className="text-center max-w-2xl mx-auto mb-10"
+            initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center max-w-2xl mx-auto mb-12"
           >
-            <span className="text-xs font-bold uppercase tracking-wider text-primary">Global Presence</span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-brand-charcoal mt-1">Our Global Operating Hubs</h3>
-            <p className="text-xs sm:text-sm text-brand-muted mt-2">Strategically positioned to serve enterprise partners across North America and APAC.</p>
+            <span className="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full">Global Presence</span>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-brand-charcoal mt-3">Our Global Operating Hubs</h3>
+            <p className="text-xs sm:text-sm text-brand-muted mt-2 font-normal">Strategically positioned to serve enterprise partners across North America, EMEA, and APAC.</p>
           </motion.div>
 
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: false, amount: 0.18 }}
             variants={{
               hidden: { opacity: 0 },
               visible: {
                 opacity: 1,
-                transition: { staggerChildren: 0.12 }
+                transition: { staggerChildren: 0.14 }
               }
             }}
             className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch"
+            style={{ perspective: '1200px' }}
           >
-            {officeLocations.map((loc) => (
+            {officeLocations.map((loc, idx) => (
               <motion.div
                 key={loc.city}
                 variants={{
-                  hidden: { opacity: 0, y: 24 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+                  hidden: { 
+                    opacity: 0, 
+                    y: 35, 
+                    rotateY: idx === 0 ? -8 : idx === 2 ? 8 : 0,
+                    rotateX: 6,
+                    scale: 0.95, 
+                    filter: "blur(4px)" 
+                  },
+                  visible: { 
+                    opacity: 1, 
+                    y: 0, 
+                    rotateY: 0,
+                    rotateX: 0,
+                    scale: 1, 
+                    filter: "blur(0px)",
+                    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } 
+                  }
                 }}
-                whileHover={{ y: -6, boxShadow: '0 20px 35px -10px rgba(0,0,0,0.1)' }}
-                className="group bg-white rounded-3xl border border-slate-200/90 hover:border-primary/50 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                whileHover={{ y: -8, boxShadow: '0 25px 45px -12px rgba(47,85,212,0.15)' }}
+                className="group bg-white rounded-3xl border border-slate-200/90 hover:border-primary/50 shadow-sm transition-all duration-300 overflow-hidden flex flex-col justify-between will-change-transform"
               >
                 {/* Visual Header with Real City Photography */}
                 <div className="relative h-48 w-full overflow-hidden bg-slate-900">
@@ -99,6 +115,7 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ onOpenGetStarted }) => {
                     src={loc.image}
                     alt={`${loc.city} Office`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    loading="lazy"
                   />
                   {/* Deep contrast gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />

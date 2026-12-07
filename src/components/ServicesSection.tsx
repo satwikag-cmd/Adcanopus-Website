@@ -78,10 +78,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with In-View Trigger */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: false, amount: 0.25 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-3xl mx-auto mb-14"
         >
           <div className="inline-flex items-center space-x-2 text-primary font-mono font-semibold text-xs uppercase tracking-wider mb-3 bg-primary/10 border border-primary/20 px-3.5 py-1.5 rounded-full">
@@ -121,21 +121,24 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           </div>
         </motion.div>
 
-        {/* Dynamic Cards with Scroll-Triggered whileInView */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        {/* Dynamic Cards with 3D Spatial Perspective */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch" style={{ perspective: '1400px' }}>
           <AnimatePresence mode="popLayout">
             {filteredServices.map((service, idx) => {
               const telemetry = telemetryStatusMap[service.id] || { badge: 'Active Stream', color: 'text-primary bg-primary/10 border-primary/20', spark: [30, 50, 70, 85, 95] };
+              const col = idx % 4;
+              const initialRotateY = col === 0 ? -8 : col === 3 ? 8 : 0;
+              const initialRotateX = col === 1 || col === 2 ? 8 : 4;
               
               return (
                 <motion.div
                   key={service.id}
                   layout
-                  initial={{ opacity: 0, y: 35, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.15 }}
+                  initial={{ opacity: 0, y: 35, rotateY: initialRotateY, rotateX: initialRotateX, scale: 0.95, filter: "blur(4px)" }}
+                  whileInView={{ opacity: 1, y: 0, rotateY: 0, rotateX: 0, scale: 1, filter: "blur(0px)" }}
+                  viewport={{ once: false, amount: 0.18 }}
                   transition={{ 
-                    duration: 0.55, 
+                    duration: 0.65, 
                     delay: (idx % 4) * 0.08, 
                     ease: [0.16, 1, 0.3, 1] 
                   }}

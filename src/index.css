@@ -4,8 +4,8 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -16,6 +16,17 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-weight: 700;
+  }
+
+  /* Prevent browser image ghost dragging and elastic stretching */
+  img, svg {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
 }
 

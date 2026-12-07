@@ -50,10 +50,10 @@ export const WhyAdcanopus: React.FC<WhyAdcanopusProps> = ({ onOpenGetStarted }) 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header with Scroll Reveal */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-70px" }}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-3xl mx-auto mb-20"
         >
           <span className="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3.5 py-1.5 rounded-full">
@@ -67,11 +67,11 @@ export const WhyAdcanopus: React.FC<WhyAdcanopusProps> = ({ onOpenGetStarted }) 
           </p>
         </motion.div>
 
-        {/* 3 Step Timeline Cards with Staggered Scroll Entrance & Internal Settling */}
+        {/* 3 Step Timeline Cards with Staggered Scroll Entrance & 3D Depth */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: false, amount: 0.2 }}
           variants={{
             hidden: { opacity: 0 },
             visible: {
@@ -80,17 +80,28 @@ export const WhyAdcanopus: React.FC<WhyAdcanopusProps> = ({ onOpenGetStarted }) 
             }
           }}
           className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          style={{ perspective: '1200px' }}
         >
           {steps.map((step, idx) => (
             <motion.div
               key={step.number}
               variants={{
-                hidden: { opacity: 0, y: 30, scale: 0.97 },
+                hidden: { 
+                  opacity: 0, 
+                  y: 35, 
+                  rotateY: idx === 0 ? -10 : idx === 2 ? 10 : 0, 
+                  rotateX: 8, 
+                  scale: 0.95, 
+                  filter: "blur(4px)" 
+                },
                 visible: { 
                   opacity: 1, 
                   y: 0, 
-                  scale: 1,
-                  transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } 
+                  rotateY: 0, 
+                  rotateX: 0, 
+                  scale: 1, 
+                  filter: "blur(0px)",
+                  transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } 
                 }
               }}
               whileHover={{ y: -6, boxShadow: '0 20px 40px -15px rgba(47,85,212,0.12)' }}
@@ -100,57 +111,36 @@ export const WhyAdcanopus: React.FC<WhyAdcanopusProps> = ({ onOpenGetStarted }) 
               <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-primary/0 to-transparent group-hover:via-primary transition-all duration-500" />
 
               <div>
-                <motion.div 
-                  initial={{ opacity: 0, y: -10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.12 + 0.1 }}
-                  className="flex items-center justify-between mb-6"
-                >
+                <div className="flex items-center justify-between mb-6">
                   <div className="w-12 h-12 rounded-2xl bg-slate-50 shadow-xs border border-slate-200/80 flex items-center justify-center group-hover:scale-105 transition-transform">
                     {step.icon}
                   </div>
                   <span className="text-3xl font-black font-mono text-slate-200 group-hover:text-primary/30 transition-colors">
                     {step.number}
                   </span>
-                </motion.div>
+                </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 10, filter: "blur(3px)" }}
-                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: idx * 0.12 + 0.18 }}
-                >
+                <div>
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">{step.tagline}</span>
                   <h3 className="text-xl font-bold text-slate-900 mt-1 mb-3">{step.title}</h3>
                   <p className="text-sm text-slate-600 leading-relaxed mb-6 font-normal">
                     {step.description}
                   </p>
-                </motion.div>
+                </div>
               </div>
 
-              <motion.div 
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.12 + 0.26 }}
-                className="pt-6 border-t border-slate-100 space-y-2.5"
-              >
+              <div className="pt-6 border-t border-slate-100 space-y-2.5">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">Key Deliverables</span>
                 {step.deliverables.map((del, dIdx) => (
-                  <motion.div 
+                  <div 
                     key={dIdx} 
-                    initial={{ opacity: 0, x: -8 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.35, delay: idx * 0.12 + 0.28 + dIdx * 0.05 }}
                     className="flex items-center space-x-2 text-xs text-slate-700"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>{del}</span>
-                  </motion.div>
+                  </div>
                 ))}
-              </motion.div>
+              </div>
             </motion.div>
           ))}
         </motion.div>
@@ -160,15 +150,16 @@ export const WhyAdcanopus: React.FC<WhyAdcanopusProps> = ({ onOpenGetStarted }) 
           id="about"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: false, amount: 0.2 }}
           variants={{
-            hidden: { opacity: 0, y: 35, scale: 0.97 },
+            hidden: { opacity: 0, y: 35, scale: 0.97, filter: "blur(6px)" },
             visible: {
               opacity: 1,
               y: 0,
               scale: 1,
+              filter: "blur(0px)",
               transition: {
-                duration: 0.65,
+                duration: 0.7,
                 ease: [0.16, 1, 0.3, 1],
                 when: "beforeChildren",
                 staggerChildren: 0.12

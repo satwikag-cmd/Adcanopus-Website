@@ -4,15 +4,18 @@ import { Star, Quote, ShieldCheck, Award, MessageSquareQuote, CheckCircle2 } fro
 
 export const TestimonialSection: React.FC = () => {
   return (
-    <section className="py-14 sm:py-18 bg-white relative overflow-hidden border-t border-slate-100">
+    <section className="py-16 sm:py-20 bg-white relative overflow-hidden border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div 
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+          style={{ perspective: '1200px' }}
+        >
           {/* Left Column: Context, Endorsement & Micro Stats */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, x: -30, filter: "blur(6px)" }}
+            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 space-y-4"
           >
             <span className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
@@ -24,13 +27,16 @@ export const TestimonialSection: React.FC = () => {
               Trusted by Market Leaders to <span className="text-primary">Scale Digital Growth</span>
             </h3>
 
-            <p className="text-sm text-brand-muted leading-relaxed">
+            <p className="text-sm text-brand-muted leading-relaxed font-normal">
               Our partners rely on Adcanopus for omnichannel precision, fraud-free delivery, and measurable return on ad spend.
             </p>
 
             {/* Micro Stats Row */}
             <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <motion.div 
+                whileHover={{ y: -3 }}
+                className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 transition-transform"
+              >
                 <p className="text-2xl font-black text-slate-900">4.9 / 5.0</p>
                 <div className="flex items-center space-x-1 text-amber-500 mt-1">
                   {[...Array(5)].map((_, i) => (
@@ -38,30 +44,36 @@ export const TestimonialSection: React.FC = () => {
                   ))}
                 </div>
                 <span className="text-[11px] text-slate-500 font-medium block mt-1">Partner Satisfaction</span>
-              </div>
+              </motion.div>
 
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <motion.div 
+                whileHover={{ y: -3 }}
+                className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 transition-transform"
+              >
                 <p className="text-2xl font-black text-emerald-600">98.4%</p>
                 <span className="text-[11px] font-semibold text-emerald-700 flex items-center mt-1">
                   <CheckCircle2 className="w-3 h-3 mr-1" /> Retention Rate
                 </span>
                 <span className="text-[11px] text-slate-500 font-medium block mt-1">Long-term Client Trust</span>
-              </div>
+              </motion.div>
             </div>
           </motion.div>
 
-          {/* Right Column: Compact, Clean Testimonial Card */}
+          {/* Right Column: 3D Floating Glass Testimonial Card */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            initial={{ opacity: 0, x: 30, rotateY: 8, scale: 0.96, filter: "blur(6px)" }}
+            whileInView={{ opacity: 1, x: 0, rotateY: 0, scale: 1, filter: "blur(0px)" }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="bg-slate-50/90 rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm relative space-y-4">
+            <motion.div 
+              whileHover={{ y: -4, boxShadow: '0 25px 50px -12px rgba(47,85,212,0.12)' }}
+              className="bg-slate-50/90 rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm relative space-y-5 transition-all duration-300"
+            >
               {/* Subtle Quote Icon */}
               <div className="absolute top-6 right-6 text-primary/10 pointer-events-none">
-                <Quote className="w-10 h-10" />
+                <Quote className="w-12 h-12" />
               </div>
 
               {/* Star Rating Strip */}
@@ -80,9 +92,9 @@ export const TestimonialSection: React.FC = () => {
               </blockquote>
 
               {/* Author Footer */}
-              <div className="pt-3 border-t border-slate-200 flex items-center justify-between flex-wrap gap-3">
+              <div className="pt-4 border-t border-slate-200 flex items-center justify-between flex-wrap gap-3">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-black text-sm border border-primary/20 shrink-0">
+                  <div className="w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center font-black text-sm border border-primary/20 shrink-0">
                     RR
                   </div>
                   <div>
@@ -102,7 +114,7 @@ export const TestimonialSection: React.FC = () => {
                   </span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

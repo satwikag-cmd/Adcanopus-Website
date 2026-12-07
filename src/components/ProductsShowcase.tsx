@@ -49,7 +49,7 @@ export const ProductsShowcase: React.FC<ProductsShowcaseProps> = ({ selectedProd
         <motion.div
           initial={{ opacity: 0, y: 35, filter: "blur(6px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: false, amount: 0.25 }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-3xl mx-auto mb-14"
         >
@@ -102,16 +102,18 @@ export const ProductsShowcase: React.FC<ProductsShowcaseProps> = ({ selectedProd
           </div>
         </div>
 
-        {/* Active Product Showcase Canvas with AnimatePresence & Orchestrated Settling */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeProduct.id}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -18 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="bg-white/95 backdrop-blur-xl rounded-3xl border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_20px_50px_-15px_rgba(0,0,0,0.06)] p-6 sm:p-10 transition-all relative overflow-hidden"
-          >
+        {/* Active Product Showcase Canvas with AnimatePresence & 3D Spatial Depth */}
+        <div style={{ perspective: '1400px' }}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeProduct.id}
+              initial={{ opacity: 0, y: 22, rotateX: 6, scale: 0.98, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -22, rotateX: -4, scale: 0.98, filter: "blur(4px)" }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformStyle: 'preserve-3d' }}
+              className="bg-white/95 backdrop-blur-xl rounded-3xl border border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_20px_50px_-15px_rgba(0,0,0,0.06)] p-6 sm:p-10 transition-all relative overflow-hidden"
+            >
             {/* Top Subtle Light Accent */}
             <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
@@ -450,6 +452,7 @@ export const ProductsShowcase: React.FC<ProductsShowcaseProps> = ({ selectedProd
             </div>
           </motion.div>
         </AnimatePresence>
+        </div>
       </div>
     </section>
   );

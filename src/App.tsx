@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
-import { Preloader } from './components/Preloader';
 import { ScrollProgress } from './components/ScrollProgress';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Navbar } from './components/Navbar';
@@ -11,7 +10,6 @@ import { ContactUsPage } from './pages/ContactUsPage';
 
 const AppContent: React.FC = () => {
   const navigate = useNavigate();
-  const [isLoaded, setIsLoaded] = useState(false);
   const [selectedProductForShowcase, setSelectedProductForShowcase] = useState<string | undefined>(undefined);
 
   const handleOpenGetStarted = (serviceName?: string) => {
@@ -34,23 +32,20 @@ const AppContent: React.FC = () => {
       {/* 2. Top Reading Scroll Progress Bar */}
       <ScrollProgress />
 
-      {/* 3. Original Logo Preloader with Post-Load Signal */}
-      <Preloader onLoaded={() => setIsLoaded(true)} />
-
-      {/* 4. Global Navigation Header */}
+      {/* 3. Global Navigation Header */}
       <Navbar
         onOpenGetStarted={() => handleOpenGetStarted()}
         onSelectProduct={handleSelectProduct}
       />
 
-      {/* 5. Main Route Views */}
+      {/* 4. Main Route Views */}
       <Routes>
         {/* Main Homepage */}
         <Route
           path="/"
           element={
             <HomePage
-              isLoaded={isLoaded}
+              isLoaded={true}
               onOpenGetStarted={handleOpenGetStarted}
               selectedProductId={selectedProductForShowcase}
             />
